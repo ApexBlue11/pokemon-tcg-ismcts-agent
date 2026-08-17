@@ -1,0 +1,43 @@
+# --- MUST NOT be published -------------------------------------------------
+# The official cabt engine is redistributable under its own licence terms only;
+# it is downloaded by each participant from the competition Data page.
+pokemon-tcg-ai-battle/
+PTCGABC*.html
+PTCGABC*_files/
+# Packaged submissions bundle the engine's cg/ runtime, so they cannot ship.
+dist/
+
+# Harvested ladder replays and everything derived from them (other players'
+# game data, ~2GB). Kept local.
+data/
+scout_cache/
+scratch_lb/
+
+# Kaggle staging dirs, pulled kernel outputs, uploaded dataset zips
+kaggle/
+
+# --- agents: publish the shipped agent + the baselines it is measured against,
+# not the ~70 experiment directories (345MB of weight variants) ---------------
+agents/*
+!agents/_v7f_a/
+!agents/rule_pilot/
+!agents/greedy_probe/
+!agents/random_uniform/
+
+# Models trained on the self-play corpus that a harness bug poisoned; kept
+# locally as a record, not worth publishing.
+models/*_tainted/
+
+# --- local noise -----------------------------------------------------------
+__pycache__/
+*.pyc
+*.log
+*.zip
+*.tar.gz
+league_pool*.txt
+CLAUDE.md
+
+# Engine documentation compiled from matsuoinstitute.github.io/cabt — the
+# authors' docs, not ours to redistribute.
+cabt Engine*.md
+diag.txt
