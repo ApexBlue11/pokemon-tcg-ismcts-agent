@@ -8,7 +8,8 @@ The agent is an **information-set MCTS** search that plays a Crustle-based
 deck, with a Bayesian determinizer, an imitation-learned policy prior trained
 on top-100 ladder replays, and a hand-written positional evaluator.
 
-This repository is also the code companion to our Strategy Category writeup.
+This repository is also the code companion to our Strategy Category writeup
+(**[`docs/strategy_writeup.md`](docs/strategy_writeup.md)**).
 Most of what is worth reading here is not the architecture — it is the
 **measurement discipline**, and specifically the several times that discipline
 overturned a result we had already believed.
@@ -40,13 +41,37 @@ Shipped configuration (`agents/_v7f_a/rollout.cfg`): `budget=4.0`,
 | `agents/_v7f_a/` | the submitted agent |
 | `agents/rule_pilot`, `greedy_probe`, `random_uniform` | baselines |
 | `models/` | trained weights |
-| `docs/` | design documents |
+| `docs/` | design documents and the Strategy Category writeup |
 
 **Not included:** the official cabt engine (participants download it from the
 competition Data page; it is not ours to redistribute), and ~2 GB of harvested
 ladder replays. Nothing here runs without the engine present.
 
 ---
+
+## Where the data came from
+
+Nothing was hand-labelled. The training corpus is **16,854 complete ladder
+episodes** harvested through Kaggle's replay API (`tools/harvest_fast.py`,
+`tools/harvest_replays.py`) — a rate-limited crawl at ~500 episodes/hour, after
+2,500/hour earned an HTTP 429 block; the harvester self-throttles with a token
+bucket and Retry-After-aware backoff.
+
+Decision attribution is the subtle part: the agent with `status == "ACTIVE"` at
+step *k−1* owns the action recorded at step *k* (`tools/analyze_replays.py`).
+From those replays `tools/encode_dataset.py` extracts **1.4M (observation,
+action) pairs**, filtered to single-pick decisions with 2–32 options and
+restricted to **top-100 ranked players**, so the net imitates strong play rather
+than average play. Episode-level splitting uses `crc32`, not Python's `hash()`,
+which is salted per process and would silently leak across an incremental
+re-encode.
+
+```
+replays ──harvest_fast──► data/harvest/*.jsonl.gz   (16,854 episodes)
+        ──encode_dataset──► npz shards               (1.4M decisions)
+        ──train_imitation──► models/                 (policy prior)
+        ──deck_gauntlet────► field win rates         (the actual verdict)
+```
 
 ## Findings that changed our decisions
 
