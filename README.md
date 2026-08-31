@@ -75,6 +75,8 @@ replays ──harvest_fast──► data/harvest/*.jsonl.gz   (16,854 episodes)
 
 ## Findings that changed our decisions
 
+![Same component, opposite verdict: the draw-odds term loses 4.6pp under a wall-clock budget and gains 3.1pp at fixed simulation count](docs/assets/wallclock_confound.png)
+
 ### 1. A wall-clock gate measures speed, not quality
 
 We added an "outs" term to the evaluator — the probability of drawing the

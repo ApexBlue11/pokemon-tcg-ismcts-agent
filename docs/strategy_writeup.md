@@ -198,6 +198,8 @@ good prior with noisy rollout values. Raising **determinizations** helped
 (+1.0pp); raising time alone hurt (−6.6pp). More *samples of the hidden state*
 beat more *search of one guess*.
 
+![Searched decisions per game at p50/p90/p99 across three budgets, against the 420-second think-clock guard — budget 6.0 exceeds it at p90](assets/budget_ceiling.png)
+
 ## 6. Consistency, not matchup luck
 
 Every candidate was measured against the **whole opponent field** — five
